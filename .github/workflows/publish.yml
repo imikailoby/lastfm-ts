@@ -23,6 +23,15 @@ jobs:
             - name: Install dependencies
               run: yarn install
 
+            - name: Run linters
+              run: yarn lint
+
+            - name: Check types
+              run: yarn typecheck
+
+            - name: Run tests
+              run: yarn test
+
             - name: Build
               run: yarn build
 

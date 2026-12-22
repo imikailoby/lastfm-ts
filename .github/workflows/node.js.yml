@@ -28,5 +28,8 @@ jobs:
             - name: Run linters
               run: yarn lint
 
+            - name: Check types
+              run: yarn typecheck
+
             - name: Run tests
               run: yarn test

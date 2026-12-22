@@ -12,6 +12,7 @@
     "scripts": {
         "build": "rollup --config rollup.config.ts --configPlugin @rollup/plugin-typescript",
         "lint": "eslint src/",
+        "typecheck": "tsc --noEmit",
         "test": "jest",
         "format": "prettier . --write --log-level warn"
     },
