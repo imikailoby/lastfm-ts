@@ -42,7 +42,7 @@ export type ArtistGetInfoResponse<T extends OptionalUserPlayCount = undefined> =
     ? ArtistGetInfoResponseWithUserPlayCount
     : ArtistGetInfoResponseRegular;
 
-export interface ArtistGetSimilarParams {
+export interface ArtistGetSimilarParams extends Pick<PaginationQueryParams, 'limit'> {
     artist: string;
     autocorrect?: FlagString;
 }

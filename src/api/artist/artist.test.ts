@@ -78,6 +78,14 @@ describe('ArtistApi', () => {
             artist: mockedArtist,
             autocorrect: '1',
         });
+
+        await artistApi.getSimilar({ artist: mockedArtist, limit: '10' });
+        expect(mockedGet).toHaveBeenNthCalledWith(3, {
+            api_key: mockedApiKey,
+            method: 'artist.getSimilar',
+            artist: mockedArtist,
+            limit: '10',
+        });
     });
 
     it('getTags()', async () => {

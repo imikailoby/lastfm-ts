@@ -18,6 +18,8 @@ export enum ApiError {
     TEMPORARY_ERROR = 16,
     SUSPENDED_API_KEY = 26,
     RATE_LIMIT_EXCEEDED = 29,
+    NOT_PRO_USER = 32,
+    NON_PRO_API_KEY = 33,
 }
 
 export type QueryParams<T = unknown> = T & RequiredQueryParams;

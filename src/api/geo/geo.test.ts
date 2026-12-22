@@ -86,5 +86,13 @@ describe('GeoApi', () => {
             page: '2',
             limit: '10',
         });
+
+        await geoApi.getTopTracks({ country: mockedCountry, location: 'Madrid' });
+        expect(mockedGet).toHaveBeenNthCalledWith(5, {
+            api_key: mockedApiKey,
+            method: 'geo.getTopTracks',
+            country: mockedCountry,
+            location: 'Madrid',
+        });
     });
 });

@@ -20,6 +20,7 @@ export type GeoGetTopArtistsResponse = {
 
 export interface GeoGetTopTracksParams extends PaginationQueryParams {
     country: string;
+    location?: string;
 }
 
 export type GeoGetTopTracksResponse = {

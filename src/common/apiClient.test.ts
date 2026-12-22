@@ -7,8 +7,10 @@ const okResponse = {
     ok: true,
 };
 
+const errorBody = { error: 6, message: 'User not found' };
+
 const errorResponse = {
-    json: () => Promise.resolve({}),
+    json: () => Promise.resolve(errorBody),
     ok: false,
 };
 
@@ -51,7 +53,7 @@ describe('ApiClient', () => {
         it('throws an error when response is not ok', async () => {
             (global.fetch as jest.Mock) = jest.fn(() => Promise.resolve(errorResponse));
 
-            await expect(apiClient.get(mockedRequiredParams)).rejects.toMatchObject({});
+            await expect(apiClient.get(mockedRequiredParams)).rejects.toEqual(errorBody);
 
             expect(fetch).toHaveBeenNthCalledWith(
                 1,
@@ -60,6 +62,27 @@ describe('ApiClient', () => {
                     method: 'GET',
                 },
             );
+        });
+
+        it('reports the HTTP status when an error body is not JSON', async () => {
+            const parseError = new SyntaxError('Unexpected token <');
+            (global.fetch as jest.Mock) = jest.fn(() =>
+                Promise.resolve({ json: () => Promise.reject(parseError), ok: false, status: 502 }),
+            );
+
+            await expect(apiClient.get(mockedRequiredParams)).rejects.toMatchObject({
+                message: 'Last.fm API responded with HTTP 502 and a non-JSON body',
+                cause: parseError,
+            });
+        });
+
+        it('keeps the parse error when a successful body is not JSON', async () => {
+            const parseError = new SyntaxError('Unexpected token <');
+            (global.fetch as jest.Mock) = jest.fn(() =>
+                Promise.resolve({ json: () => Promise.reject(parseError), ok: true, status: 200 }),
+            );
+
+            await expect(apiClient.get(mockedRequiredParams)).rejects.toBe(parseError);
         });
     });
 });

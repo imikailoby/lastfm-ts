@@ -97,7 +97,7 @@ describe('UserApi', () => {
         });
     });
 
-    it('getLovedTracks()', async () => {
+    it('getPersonalTags()', async () => {
         await userApi.getPersonalTags({ user: mockedUserName, tag: 'rock', taggingtype: 'album' });
         expect(mockedGet).toHaveBeenNthCalledWith(1, {
             api_key: mockedApiKey,
@@ -298,7 +298,7 @@ describe('UserApi', () => {
         });
     });
 
-    it('getWeeklyAlbumChart()', async () => {
+    it('getWeeklyArtistChart()', async () => {
         await userApi.getWeeklyArtistChart({ user: mockedUserName });
         expect(mockedGet).toHaveBeenNthCalledWith(1, {
             api_key: mockedApiKey,
